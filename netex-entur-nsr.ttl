@@ -168,7 +168,7 @@ nsr:NSR_StopPlaceShape a sh:NodeShape ;
     ] , [
         sh:path netex:tariffZones ;
         sh:name "tariffZones" ;
-        sh:description "FareZoneRef (operator codespace). TariffZoneRef is not used since 2026-11-17; see entur:TariffZone"
+        sh:description "TariffZoneRef elements pointing to FareZones (operator codespace), e.g. RUT:FareZone:4. References to TariffZone objects are not used since 2026-11-17; see entur:TariffZone"
     ] , [
         sh:path netex:placeEquipments ;
         sh:maxCount 1 ;

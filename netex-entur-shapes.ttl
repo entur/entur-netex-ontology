@@ -302,17 +302,6 @@ entur:Operator_CardinalityShape a sh:NodeShape ;
             sh:severity sh:Info ] ;
     sh:targetClass netex:Operator .
 
-entur:StopPlace_CardinalityShape a sh:NodeShape ;
-    rdfs:label "StopPlace: generated from profile:cardinality" ;
-    sh:property [ sh:name "tariffZones" ;
-            sh:node [ a sh:NodeShape ;
-                    sh:property [ sh:description "StopPlace/tariffZones/TariffZoneRef/@ref is 0..0 in the profile; the XSD allows 0..n." ;
-                            sh:maxCount 0 ;
-                            sh:name "TariffZoneRef" ;
-                            sh:path netex:tariffZoneRef ] ] ;
-            sh:path netex:tariffZones ] ;
-    sh:targetClass netex:StopPlace .
-
 entur:TariffZone_CardinalityShape a sh:NodeShape ;
     rdfs:label "TariffZone: generated from profile:cardinality" ;
     sh:property [ sh:description "TariffZone/@id is 0..0 in the profile; the XSD allows 0..1." ;

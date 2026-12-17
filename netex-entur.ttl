@@ -420,13 +420,14 @@ entur:Operator a profile:ProfileClass ;
 
 ## --- TariffZone (Entur): not used in Norway ---
 ## The Nordic Profile keeps TariffZone for the countries that use it. In
-## Norway it was replaced by FareZone, so Entur excludes it: no TariffZone
-## objects, and no TariffZoneRef where a StopPlace lists its zones.
+## Norway it was replaced by FareZone, so Entur excludes the object: no
+## TariffZone objects. The TariffZoneRef element is still used: a StopPlace
+## lists its FareZones with it (see entur:StopPlace below).
 entur:TariffZone a profile:ProfileClass ;
     profile:onClass netex:TariffZone ;
     profile:scope profile:Entur ;
     entur:replacedBy netex:FareZone ;
-    skos:scopeNote "Not used in Norway. TariffZone was deprecated in favour of FareZone in 2022 and its references were removed from Entur's StopPlace, Geocoder and Journey Planner APIs on 2026-11-17. It stays in the Nordic Profile for the countries that still use it. Compare the NSR export shapes: TariffZone carries a name, a polygon, a validity and keys; FareZone adds the authority, scoping method, zone topology, members and neighbours."@en ;
+    skos:scopeNote "Not used in Norway. TariffZone was deprecated in favour of FareZone in 2022 and its references were removed from Entur's StopPlace, Geocoder and Journey Planner APIs on 2026-11-17. Only the TariffZone object is gone: the TariffZoneRef element is still used on StopPlace, where it now points to a FareZone. TariffZone stays in the Nordic Profile for the countries that still use it. Compare the NSR export shapes: TariffZone carries a name, a polygon, a validity and keys; FareZone adds the authority, scoping method, zone topology, members and neighbours."@en ;
     skos:historyNote "2022: deprecated in favour of FareZone. 2026-11-17 12:00: TariffZone references removed from the StopPlace, Geocoder and Journey Planner APIs."@en ;
     skos:editorialNote "TariffZone har ingen metadata. Det er bare navn og id. FareZone er mer juicy."@no ;
     entur:provenance entur:Baseline .
@@ -440,6 +441,10 @@ entur:TariffZone a profile:ProfileClass ;
     entur:provenance entur:Baseline .
 
 ## --- StopPlace (Entur): zones are FareZones ---
+## NSR lists a StopPlace's zones as TariffZoneRef elements whose ref is a
+## FareZone id (<TariffZoneRef ref="RUT:FareZone:4"/>). It does not write
+## FareZoneRef in tariffZones. The profile cannot say what a ref points to,
+## so "a FareZone, not a TariffZone" is stated in the definition only.
 entur:StopPlace a profile:ProfileClass ;
     profile:onClass netex:StopPlace ;
     profile:scope profile:Entur ;
@@ -449,8 +454,8 @@ entur:StopPlace a profile:ProfileClass ;
     profile:memberOf entur:StopPlace ;
     profile:element "TariffZoneRef/@ref" ;
     profile:path "StopPlace/tariffZones/TariffZoneRef/@ref" ;
-    profile:cardinality "0..0" ;
-    skos:definition "Not used in Norway: a StopPlace lists its zones as FareZoneRef (see entur:TariffZone)"@en ;
+    profile:cardinality "0..n" ;
+    skos:definition "Reference to a FareZone the StopPlace lies in, e.g. RUT:FareZone:4. The element is TariffZoneRef, but in Norway it points to a FareZone, not to a TariffZone object (see entur:TariffZone)"@en ;
     entur:provenance entur:Baseline .
 
 ## --- FlexibleLine (Entur): flexible and on-demand lines ---
