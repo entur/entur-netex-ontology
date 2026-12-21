@@ -241,21 +241,21 @@ entur:DatedServiceJourney a profile:ProfileClass ;
     profile:path "DatedServiceJourney/ServiceAlteration" ;
     profile:cardinality "0..1" ;
     profile:allowedValues ( "planned" "cancellation" "replaced" "extraJourney" ) ;
-    skos:definition "Deviation type. Allowed values: `planned` · `cancellation` · `replaced` · `extraJourney`. Omitted implies `planned`."@en ;
+    skos:definition "Status of this dated journey on its OperatingDay. It always describes the journey it is set on. Allowed values: `planned` · `cancellation` · `replaced` · `extraJourney`. Omitted implies `planned`. `replaced`: the journey does not run as planned, and the journeys that take over point to it with `replacedJourneys`."@en ;
     entur:provenance entur:Baseline .
 [] a profile:ProfileMember ;
     profile:memberOf entur:DatedServiceJourney ;
     profile:element "replacedJourneys" ;
     profile:path "DatedServiceJourney/replacedJourneys" ;
     profile:cardinality "0..1" ;
-    skos:definition "Container for references to journeys being replaced or reinforced."@en ;
+    skos:definition "Set on the replacing journey: the DatedServiceJourneys on the same OperatingDay that this journey replaces. Each of them has `ServiceAlteration` `replaced`."@en ;
     entur:provenance entur:Baseline .
 [] a profile:ProfileMember ;
     profile:memberOf entur:DatedServiceJourney ;
     profile:element "DatedVehicleJourney/@ref" ;
     profile:path "DatedServiceJourney/replacedJourneys/DatedVehicleJourneyRef/@ref" ;
     profile:cardinality "0..n" ;
-    skos:definition "References to journeys being replaced/reinforced."@en ;
+    skos:definition "Reference to a DatedServiceJourney that this journey replaces. The referenced journey has `ServiceAlteration` `replaced`."@en ;
     entur:provenance entur:Baseline .
 
 ## --- FareContract (Entur — fare profile still a draft) ---
